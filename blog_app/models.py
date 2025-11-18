@@ -1,0 +1,17 @@
+from django.db import models
+
+# Create your models here.
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    content = models.TextField()
+    author = models.CharField(max_length=100)
+    date = models.DateTimeField(auto_now_add=True)
+    document = models.FileField(upload_to='documents/')
+
+    class Meta:
+        ordering = ['-date']  # Latest posts first
+
+    def __str__(self):
+        return self.title
